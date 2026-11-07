@@ -1,13 +1,13 @@
 package com.example;
 
-/**
- * Hello world!
- *
- */
-public class App 
-{
+import javax.swing.SwingUtilities;
+
+public class App {
     public static void main( String[] args )
     {
-        System.out.println( "Hello World!" );
+        SwingUtilities.invokeLater(() -> {
+            Ventana ventana = new Ventana();
+            ventana.iniciar();
+        });
     }
 }
