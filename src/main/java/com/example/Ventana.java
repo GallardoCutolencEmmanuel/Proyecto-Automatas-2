@@ -145,7 +145,7 @@ public class Ventana {
         try {
             log(">>> Ejecutando...");
 
-            areaResultado.setText("(Aquí irá el resultado real de tu intérprete)");
+            areaResultado.setText("Aqui van a ir lo que vamos a simular");
             log(">>> Ejecución finalizada.");
         } catch (Exception ex) {
             log("ERROR: " + ex.getMessage());
