@@ -1,0 +1,47 @@
+/**
+ * Parser recursivo descendente para el lenguaje de domótica.
+ * Entrada:  lista de Tokens producida por AnalizadorLexico
+ * Salida:   lista de Nodo (AST) + lista de errores sintácticos.
+ *
+ * Gramática:
+ *   programa       → instruccion* EOF
+ *
+ *   instruccion    → declaracion
+ *                  | comandoControl
+ *                  | comandoEnlazar
+ *                  | comandoPulsar
+ *                  | consulta
+ *                  | listado
+ *                  | notificacion
+ *                  | envioCorreo
+ *                  | asignacion
+ *                  | condicional
+ *                  | repeticion
+ *
+ *   declaracion    → "/" tipoDecl ":" IDENTIFIER ( "," campo )* ","
+ *   tipoDecl       → LED | ALARMA | VENTILADOR | BOTON | VARIABLE | NOTIFICACION | CORREO
+ *   campo          → (ESTADO | TIPO | VALOR | MENSAJE | DESTINO) ":" valor
+ *   valor          → INT_NUMBER | DECIMAL_NUMBER | STRING | VERDADERO | FALSO
+ *                  | ENCENDIDO | APAGADO | ACTIVADA | DESACTIVADA | ACTIVO | INACTIVO
+ *                  | ENTERO | DECIMAL | TEXTO | BOOLEANO | IDENTIFIER
+ *
+ *   comandoControl → (ENCENDER|APAGAR|ACTIVAR|DESACTIVAR) IDENTIFIER ","
+ *   comandoEnlazar → (ENLAZAR|DESENLAZAR) IDENTIFIER CON IDENTIFIER ","
+ *   comandoPulsar  → PULSAR IDENTIFIER ","
+ *
+ *   consulta       → CONSULTAR ESTADO? IDENTIFIER ","
+ *   listado        → LISTAR (DISPOSITIVOS|VARIABLES|NOTIFICACIONES|CORREOS) ","
+ *   notificacion   → NOTIFICAR STRING ","
+ *   envioCorreo    → ENVIAR CORREO? (STRING|IDENTIFIER) ","
+ *   asignacion     → ASIGNAR IDENTIFIER "=" expresion ","
+ *
+ *   condicional    → SI expresion ENTONCES instruccion* FIN ","?
+ *   repeticion     → REPETIR INT_NUMBER VECES instruccion* FIN ","?
+ *
+ *   expresion      → expO
+ *   expO           → expY ( "O" expY )*
+ *   expY           → expNo ( "Y" expNo )*
+ *   expNo          → "NO" expNo | comparacion
+ *   comparacion    → primario ( ("=="|"!="|"<"|"<="|">"|">=") primario )?
+ *   primario       → INT_NUMBER | DECIMAL_NUMBER | STRING | VERDADERO | FALSO | IDENTIFIER
+ */
