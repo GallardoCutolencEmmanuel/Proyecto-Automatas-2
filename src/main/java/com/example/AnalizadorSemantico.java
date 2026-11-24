@@ -96,6 +96,12 @@ public class AnalizadorSemantico {
                 Object destino = camposMap.get(TokenType.DESTINO);
                 validarFormatoCorreo(destino != null ? destino.toString() : "", dec.linea(), dec.columna());
             }
+             default -> {
+                // Si llega un tipo de declaración no esperado, lo ignoramos o lanzamos error
+                // Como es una declaracion si no es ninguno de los anteriores probablemente sea un error
+                throw new Exception("error semantico [linea " + dec.linea() + ", columna " + dec.columna() + "]: " +
+                        "tipo de declaracion no soportada: " + dec.tipo());
+            }
         }
 
         tabla.declarar(new TablaSimbolos.Simbolo(dec.tipo(), dec.nombre(), camposMap, dec.linea(), dec.columna()));
@@ -126,6 +132,7 @@ public class AnalizadorSemantico {
                 throw new Exception("error semantico [linea " + dec.linea() + ", columna " + dec.columna() + "]: " +
                         "la variable '" + dec.nombre() + "' es booleano pero el valor no es un booleano.");
             }
+            
         }
     }
 
@@ -145,6 +152,10 @@ public class AnalizadorSemantico {
                     throw new Exception("error semantico [linea " + cmd.linea() + ", columna " + cmd.columna() + "]: " +
                             "no se puede " + cmd.accion() + " '" + cmd.destino() + "' porque no es una alarma.");
                 }
+            }
+             default -> {
+                throw new Exception("error semantico [linea " + cmd.linea() + ", columna " + cmd.columna() + "]: " +
+                        "accion de control no soportada: " + cmd.accion());
             }
         }
     }

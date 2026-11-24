@@ -1,0 +1,13 @@
+# Archivos compilados de Java
+target/
+*.class
+
+# Archivos de configuración de IDEs
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
