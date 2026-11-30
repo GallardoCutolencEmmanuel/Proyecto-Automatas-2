@@ -143,12 +143,70 @@ public class Ventana {
         areaResultado.setText("");
 
         try {
-            log(">>> Ejecutando...");
+            // 1. ANÁLISIS LÉXICO
+            log(">>> [1/4] Ejecutando Análisis Léxico...");
+            AnalizadorLexico lexer = new AnalizadorLexico(codigo);
+            java.util.List<Token> tokens = lexer.scanTokens();
 
-            areaResultado.setText("Aqui van a ir lo que vamos a simular");
-            log(">>> Ejecución finalizada.");
+            if (lexer.tieneErrores()) {
+                log("✖ Se encontraron errores léxicos:");
+                for (String err : lexer.getErrores()) {
+                    log("  " + err);
+                }
+                log(">>> Ejecución abortada por errores léxicos.");
+                return;
+            }
+            log("✔ Léxico OK (" + (tokens.size() - 1) + " tokens).");
+
+            // 2. ANÁLISIS SINTÁCTICO
+            log(">>> [2/4] Ejecutando Análisis Sintáctico...");
+            AnalizadorSintactico parser = new AnalizadorSintactico(tokens);
+            java.util.List<AnalizadorSintactico.Nodo> programa = parser.parse();
+
+            if (parser.tieneErrores()) {
+                log("✖ Se encontraron errores sintácticos:");
+                for (String err : parser.getErrores()) {
+                    log("  " + err);
+                }
+                log(">>> Ejecución abortada por errores sintácticos.");
+                return;
+            }
+            log("✔ Sintáctico OK (" + programa.size() + " instrucciones).");
+
+            // 3. ANÁLISIS SEMÁNTICO
+            log(">>> [3/4] Ejecutando Análisis Semántico...");
+            AnalizadorSemantico semantico = new AnalizadorSemantico();
+            semantico.analizar(programa);
+
+            if (semantico.tieneErrores()) {
+                log("✖ Se encontraron errores semánticos:");
+                for (String err : semantico.getErrores()) {
+                    log("  " + err);
+                }
+                log(">>> Ejecución abortada por errores semánticos.");
+                return;
+            }
+            log("✔ Semántico OK.");
+
+            // 4. EJECUCIÓN / SIMULACIÓN
+            log(">>> [4/4] Ejecutando programa...");
+            Interprete interprete = new Interprete();
+            interprete.ejecutar(programa);
+
+            StringBuilder resultadoFinal = new StringBuilder();
+            resultadoFinal.append(interprete.generarReporteResultados());
+            resultadoFinal.append("\n=== TOKENS GENERADOS ===\n");
+            for (Token t : tokens) {
+                if (t.getType() != TokenType.EOF) {
+                    resultadoFinal.append(t.toString()).append("\n");
+                }
+            }
+
+            areaResultado.setText(resultadoFinal.toString());
+            log("✔ Ejecución finalizada exitosamente.");
+
         } catch (Exception ex) {
-            log("ERROR: " + ex.getMessage());
+            log("✖ ERROR EN EJECUCIÓN: " + ex.getMessage());
         }
     }
 
